@@ -1,0 +1,10 @@
+PISATÓN 2026 · Sitio offline para Moodle y Cloze
+
+Abrir index.html para iniciar.
+
+Archivos incluidos:
+- index.html: micrositio principal.
+- cloze_avanzado_pisaton_2026.html: guía ampliada de sintaxis Cloze.
+- fichas_trabajo_pisaton_2026.html: fichas de trabajo para grupos.
+
+Todas las páginas están vinculadas entre sí con botones de regreso y navegación. No requiere conexión a internet para navegar el contenido.

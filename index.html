@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionarios en Moodle · PISATÓN 2026</title>
+  <style>
+    :root{
+      --azul:#0B0B32;
+      --azul2:#15154F;
+      --cel:#00A6CE;
+      --cel2:#00C8DF;
+      --cel-light:#E6FAFF;
+      --verd:#18A75C;
+      --verd-light:#EAFBF3;
+      --vio:#7551A6;
+      --vio-light:#F2ECFF;
+      --gris:#F5F7FB;
+      --gris2:#E6EBF2;
+      --texto:#1E2330;
+      --texto2:#556176;
+      --blanco:#FFFFFF;
+      --amarillo:#FFD166;
+      --sombra:0 18px 42px rgba(11,11,50,.16);
+      --radio:24px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:'Segoe UI',system-ui,Arial,sans-serif;
+      color:var(--texto);
+      background:
+        radial-gradient(circle at 8% 2%,rgba(0,166,206,.18),transparent 30%),
+        radial-gradient(circle at 92% 4%,rgba(117,81,166,.16),transparent 32%),
+        linear-gradient(180deg,#F8FBFF 0%,#EEF3FA 50%,#F8FBFF 100%);
+      line-height:1.65;
+    }
+
+    a{color:inherit;}
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:999;
+      background:rgba(11,11,50,.94);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(255,255,255,.12);
+      box-shadow:0 12px 26px rgba(0,0,0,.18);
+    }
+
+    .nav{
+      width:min(1200px,94%);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:12px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:white;
+      text-decoration:none;
+      min-width:245px;
+    }
+
+    .brand-badge{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      font-size:1.35rem;
+      background:linear-gradient(135deg,var(--cel),var(--verd),var(--vio));
+      box-shadow:0 8px 18px rgba(0,0,0,.28);
+    }
+
+    .brand strong{display:block;font-size:1rem;letter-spacing:.04em;}
+    .brand span{display:block;font-size:.78rem;opacity:.82;}
+
+    .navlinks{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .navlinks a{
+      color:rgba(255,255,255,.86);
+      text-decoration:none;
+      font-size:.86rem;
+      font-weight:800;
+      padding:9px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.05);
+      transition:.22s ease;
+      white-space:nowrap;
+    }
+
+    .navlinks a:hover{
+      color:white;
+      transform:translateY(-2px);
+      background:linear-gradient(90deg,var(--cel),var(--verd),var(--vio));
+      box-shadow:0 8px 18px rgba(0,0,0,.22);
+    }
+
+    .hero{
+      width:min(1200px,94%);
+      margin:34px auto 0;
+      min-height:520px;
+      border-radius:34px;
+      overflow:hidden;
+      color:white;
+      background:
+        radial-gradient(circle at 12% 18%,rgba(0,200,223,.28),transparent 34%),
+        radial-gradient(circle at 88% 14%,rgba(117,81,166,.34),transparent 34%),
+        linear-gradient(135deg,#070724 0%,#0B0B32 52%,#15154F 100%);
+      box-shadow:var(--sombra);
+      position:relative;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:auto -80px -120px auto;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background:linear-gradient(135deg,rgba(0,200,223,.22),rgba(24,167,92,.18),rgba(117,81,166,.22));
+      filter:blur(2px);
+    }
+
+    .hero-grid{
+      position:relative;
+      z-index:2;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:28px;
+      align-items:center;
+      padding:54px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.18);
+      color:#B9F4FF;
+      font-weight:900;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      font-size:.9rem;
+      margin-bottom:18px;
+    }
+
+    .eyebrow .pulse{
+      width:9px;
+      height:9px;
+      border-radius:50%;
+      background:var(--verd);
+      animation:pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.38}}
+
+    h1{
+      font-size:clamp(2.35rem,5vw,4.9rem);
+      line-height:.98;
+      margin:0 0 20px;
+      letter-spacing:-.05em;
+    }
+
+    h1 em{
+      font-style:normal;
+      background:linear-gradient(90deg,var(--cel2),var(--verd));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .hero p{
+      font-size:1.18rem;
+      line-height:1.7;
+      color:rgba(255,255,255,.9);
+      margin:0 0 24px;
+      max-width:720px;
+    }
+
+    .hero-chips{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:20px;
+    }
+
+    .hero-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:8px 13px;
+      border-radius:999px;
+      background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.15);
+      color:rgba(255,255,255,.86);
+      font-weight:800;
+      font-size:.88rem;
+    }
+
+    .hero-card{
+      border-radius:28px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.16);
+      padding:22px;
+      box-shadow:0 20px 40px rgba(0,0,0,.22);
+    }
+
+    .terminal{
+      border-radius:22px;
+      overflow:hidden;
+      background:#050516;
+      border:1px solid rgba(255,255,255,.14);
+      font-family:'Consolas','Courier New',monospace;
+    }
+    .terminal-head{padding:12px 14px;background:rgba(255,255,255,.08);display:flex;gap:7px;align-items:center;}
+    .dot{width:11px;height:11px;border-radius:50%;display:inline-block;}
+    .dot.c1{background:#FF5F57;}.dot.c2{background:#FFBD2E;}.dot.c3{background:#28C840;}
+    .terminal-body{padding:18px;font-size:.95rem;line-height:1.75;color:#D7F7FF;}
+    .terminal-body .green{color:#8CFFB8;}.terminal-body .violet{color:#D8C7FF;}.terminal-body .cyan{color:#64E9FF;}.terminal-body .orange{color:#FFA657;}
+
+    main{width:min(1200px,94%);margin:34px auto 70px;}
+    section{scroll-margin-top:94px;margin:38px 0;}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:18px;}
+    .section-title{margin:0;color:var(--azul);font-size:clamp(1.7rem,3vw,2.45rem);line-height:1.1;letter-spacing:-.03em;}
+    .section-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--vio);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;margin-bottom:8px;}
+    .section-kicker::before{content:"";width:20px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--cel),var(--verd));}
+    .pill{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:white;color:var(--azul);box-shadow:0 8px 18px rgba(11,11,50,.08);font-weight:900;font-size:.88rem;border:1px solid rgba(11,11,50,.08);white-space:nowrap;}
+
+    .grid{display:grid;gap:18px;}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .grid-4{grid-template-columns:repeat(4,minmax(0,1fr));}
+
+    .card{
+      background:white;
+      border-radius:var(--radio);
+      padding:22px;
+      box-shadow:0 14px 30px rgba(11,11,50,.09);
+      border:1px solid rgba(11,11,50,.07);
+      transition:.24s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(180deg,var(--cel),var(--verd),var(--vio));opacity:.9;}
+    .card:hover{transform:translateY(-6px);box-shadow:0 22px 46px rgba(11,11,50,.15);}
+    .card h3{margin:0 0 10px;color:var(--azul);font-size:1.24rem;}
+    .card p{margin:0;line-height:1.62;color:#4B5568;}
+    .icon{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;color:white;font-size:1.35rem;margin-bottom:14px;background:linear-gradient(135deg,var(--cel),var(--verd),var(--vio));box-shadow:0 10px 20px rgba(0,166,206,.22);}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:48px;
+      padding:13px 18px;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:900;
+      border:0;
+      transition:.22s ease;
+      cursor:pointer;
+    }
+    .btn-primary{color:#061022;background:linear-gradient(90deg,#FFFFFF,#B9F4FF);box-shadow:0 10px 22px rgba(0,200,223,.22);}
+    .btn-ghost{color:white;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);}
+    .btn:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 14px 26px rgba(0,0,0,.22);}
+
+    .flow-wrap{
+      display:flex;
+      align-items:stretch;
+      justify-content:center;
+      gap:0;
+      flex-wrap:wrap;
+      margin-bottom:20px;
+    }
+    .flow-node{
+      background:#fff;
+      border:1.5px solid var(--gris2);
+      border-radius:16px;
+      padding:14px 16px;
+      text-align:center;
+      font-size:.95rem;
+      font-weight:900;
+      color:var(--azul);
+      min-width:132px;
+      position:relative;
+      flex:1;
+      max-width:165px;
+      box-shadow:0 10px 22px rgba(11,11,50,.07);
+      transition:.2s ease;
+    }
+    .flow-node:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(11,11,50,.14);}
+    .flow-node .fn-emoji{font-size:1.75rem;display:block;margin-bottom:5px;}
+    .flow-node .fn-sub{font-size:.75rem;font-weight:700;color:var(--texto2);display:block;margin-top:4px;}
+    .flow-node.c-cel{border-color:rgba(0,166,206,.35);background:var(--cel-light);}
+    .flow-node.c-verd{border-color:rgba(24,167,92,.35);background:var(--verd-light);}
+    .flow-node.c-vio{border-color:rgba(117,81,166,.35);background:var(--vio-light);}
+    .flow-arr{display:flex;align-items:center;padding:0 4px;color:#AEB8C8;font-size:24px;}
+
+    .logic-wrap{
+      background:white;
+      border-radius:30px;
+      padding:24px;
+      border:1px solid rgba(11,11,50,.08);
+      box-shadow:var(--sombra);
+      overflow:hidden;
+    }
+    .logic-title{display:flex;align-items:center;gap:12px;margin-bottom:20px;color:var(--azul);font-weight:900;font-size:1.2rem;}
+    .logic-diagram{display:grid;grid-template-columns:1fr;gap:14px;}
+    .logic-level{
+      display:grid;
+      grid-template-columns:88px 1fr auto;
+      gap:16px;
+      align-items:center;
+      padding:16px;
+      border-radius:22px;
+      background:#F7FAFF;
+      border:1px solid rgba(11,11,50,.08);
+      position:relative;
+      transition:.22s ease;
+    }
+    .logic-level:hover{transform:translateX(6px);box-shadow:0 14px 28px rgba(11,11,50,.10);background:#FFFFFF;}
+    .logic-level:not(:last-child)::after{
+      content:"↓";
+      position:absolute;
+      left:42px;
+      bottom:-18px;
+      z-index:2;
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--cel),var(--verd));
+      color:white;
+      font-weight:900;
+      box-shadow:0 8px 16px rgba(0,166,206,.20);
+    }
+    .logic-number{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:white;font-weight:900;background:linear-gradient(135deg,var(--cel),var(--verd),var(--vio));font-size:1.1rem;}
+    .logic-content strong{display:block;color:var(--azul);font-size:1.14rem;margin-bottom:4px;}
+    .logic-content span{display:block;color:#566176;line-height:1.45;}
+    .logic-tag{padding:8px 10px;border-radius:999px;background:#EAFBFF;color:#007C9B;font-weight:900;font-size:.84rem;white-space:nowrap;}
+
+    .quote-block{
+      background:linear-gradient(135deg,var(--cel-light),var(--vio-light));
+      border-left:5px solid var(--cel);
+      border-radius:0 18px 18px 0;
+      padding:18px 22px;
+      color:var(--azul2);
+      font-style:italic;
+      font-size:1rem;
+      line-height:1.7;
+      margin:18px 0;
+      box-shadow:0 10px 22px rgba(11,11,50,.06);
+    }
+
+    .tab-container{background:#fff;border-radius:24px;border:1px solid rgba(11,11,50,.08);overflow:hidden;margin-bottom:22px;box-shadow:var(--sombra);}
+    .tab-nav{display:flex;overflow-x:auto;border-bottom:1px solid var(--gris2);scrollbar-width:none;background:#F7FAFF;}
+    .tab-nav::-webkit-scrollbar{display:none;}
+    .tab-btn{flex-shrink:0;padding:14px 18px;font-size:.92rem;font-weight:800;background:none;border:none;cursor:pointer;color:var(--texto2);border-bottom:3px solid transparent;transition:all .15s;white-space:nowrap;}
+    .tab-btn.active{color:var(--cel);border-bottom-color:var(--cel);background:#fff;}
+    .tab-btn:hover:not(.active){background:#EEF3FA;color:var(--azul);}
+    .tab-content{display:none;padding:26px;}
+    .tab-content.active{display:block;}
+
+    .folder-tree{
+      font-family:'Consolas','Courier New',monospace;
+      font-size:.95rem;
+      line-height:2.05;
+      background:var(--gris);
+      border-radius:18px;
+      padding:20px 22px;
+      border:1px solid var(--gris2);
+      overflow:auto;
+    }
+
+    .nombre-table,.ptabla{width:100%;border-collapse:collapse;font-size:.95rem;border-radius:16px;overflow:hidden;}
+    .nombre-table th,.ptabla th{padding:12px 16px;text-align:left;font-weight:900;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:white;background:var(--azul);}
+    .nombre-table td,.ptabla td{padding:12px 16px;border-bottom:1px solid #EEF2F7;vertical-align:top;color:var(--texto2);}
+    .nombre-table tr:nth-child(even) td,.ptabla tr:nth-child(even) td{background:#FAFCFF;}
+    .nombre-table tr:hover td,.ptabla tr:hover td{background:#F2FBFF;}
+    .mono{font-family:'Consolas','Courier New',monospace;color:var(--azul);font-weight:900;}
+
+    .mini-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;}
+    .mini-card{border-radius:18px;padding:18px;border:1px solid var(--gris2);background:#fff;box-shadow:0 10px 20px rgba(11,11,50,.06);transition:.2s ease;}
+    .mini-card:hover{transform:translateY(-4px);box-shadow:0 16px 28px rgba(11,11,50,.12);}
+    .mini-card i{font-size:1.45rem;margin-bottom:10px;display:block;}
+    .mini-card strong{display:block;color:var(--azul);margin-bottom:6px;}
+    .mini-card p{font-size:.9rem;color:var(--texto2);line-height:1.5;margin:0;}
+    .mc-cel{background:var(--cel-light);border-color:rgba(0,166,206,.28);}.mc-cel i{color:var(--cel);}
+    .mc-ver{background:var(--verd-light);border-color:rgba(24,167,92,.28);}.mc-ver i{color:var(--verd);}
+    .mc-vio{background:var(--vio-light);border-color:rgba(117,81,166,.28);}.mc-vio i{color:var(--vio);}
+    .mc-warn{background:#FFF4F4;border-color:#FCA5A5;}.mc-warn i,.mc-warn strong{color:#B91C1C;}
+
+    .badge{display:inline-block;font-size:.78rem;padding:4px 10px;border-radius:999px;font-weight:900;}
+    .b-ok{background:var(--verd-light);color:#0B6E3E;}
+    .b-med{background:#FFF8E6;color:#7A4F00;}
+    .b-no{background:#F3F4F6;color:#555;}
+
+    .example{border-radius:24px;border:1px solid rgba(11,11,50,.08);overflow:hidden;background:white;box-shadow:0 12px 26px rgba(11,11,50,.08);}
+    .example-head{padding:16px 18px;color:white;background:linear-gradient(90deg,var(--cel),var(--verd),var(--vio));font-weight:900;letter-spacing:.03em;text-transform:uppercase;}
+    .example-body{padding:20px;}
+    .example-body p{margin:0 0 14px;line-height:1.65;}
+
+    .ej-card{background:#fff;border-radius:18px;border:1px solid rgba(11,11,50,.08);padding:20px;margin-bottom:16px;box-shadow:0 10px 22px rgba(11,11,50,.06);transition:.2s ease;}
+    .ej-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(11,11,50,.12);}
+    .ej-tipo{font-size:.8rem;font-weight:900;text-transform:uppercase;letter-spacing:.07em;color:var(--cel);margin-bottom:8px;}
+    .ej-q{font-size:1rem;color:var(--texto);margin-bottom:14px;line-height:1.6;}
+    .opciones{display:flex;gap:8px;flex-wrap:wrap;}
+    .op{background:var(--gris);border-radius:10px;padding:8px 14px;font-size:.95rem;border:1px solid var(--gris2);}
+    .op.ok{background:var(--verd-light);border-color:rgba(24,167,92,.35);color:#0B6E3E;font-weight:900;}
+    .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;font-size:.95rem;}
+    .mkey{background:var(--gris);border-radius:10px;padding:8px 14px;border:1px solid var(--gris2);}
+    .mval{background:var(--verd-light);border-radius:10px;padding:8px 14px;border:1px solid rgba(24,167,92,.35);color:#0B6E3E;font-weight:900;}
+
+    .accordion{background:#fff;border-radius:18px;border:1px solid rgba(11,11,50,.08);overflow:hidden;margin-bottom:12px;box-shadow:0 10px 22px rgba(11,11,50,.06);}
+    .acc-header{display:flex;align-items:center;gap:12px;padding:18px 22px;cursor:pointer;user-select:none;transition:background .15s;}
+    .acc-header:hover{background:#F7FAFF;}
+    .acc-num{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--cel),var(--verd));color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900;flex-shrink:0;}
+    .acc-title{font-weight:900;font-size:1rem;flex:1;color:var(--azul);}
+    .acc-chevron{font-size:1.2rem;color:var(--texto2);transition:transform .2s;}
+    .acc-body{display:none;padding:0 22px 22px;border-top:1px solid #EEF2F7;}
+    .acc-body.open{display:block;}
+    .acc-chevron.open{transform:rotate(180deg);}
+
+    code,pre{font-family:'Consolas','Courier New',monospace;}
+    pre,.code-block{margin:0;white-space:pre-wrap;line-height:1.7;overflow:auto;border-radius:20px;padding:18px;background:#070724;color:#E4FBFF;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);font-family:'Consolas','Courier New',monospace;font-size:.9rem;}
+    .code-title{display:inline-flex;padding:7px 11px;border-radius:999px;background:rgba(0,166,206,.12);color:var(--cel);font-weight:900;margin-bottom:10px;font-size:.85rem;}
+    .ck{color:#79C0FF}.cv{color:#56D364}.cs{color:#FFA657}.ct{color:#E6EDF3}
+
+    .cloze-demo{background:#fff;border-radius:18px;border:1px solid rgba(11,11,50,.08);padding:24px;margin:14px 0;box-shadow:0 10px 22px rgba(11,11,50,.06);}
+    .cloze-line{font-size:1rem;line-height:2.8;margin-bottom:4px;}
+    .cloze-input{border:none;border-bottom:3px solid var(--cel);background:var(--cel-light);padding:5px 10px;border-radius:7px 7px 0 0;font-size:.95rem;width:90px;text-align:center;color:var(--azul);font-weight:900;outline:none;}
+    .cloze-select{border:none;border-bottom:3px solid var(--vio);background:var(--vio-light);padding:5px 10px;border-radius:7px 7px 0 0;font-size:.95rem;color:var(--vio);font-weight:900;outline:none;}
+    .cloze-btn{margin-top:18px;background:linear-gradient(90deg,var(--cel),var(--verd));color:#fff;border:none;padding:12px 18px;border-radius:999px;font-size:.95rem;cursor:pointer;font-weight:900;letter-spacing:.02em;box-shadow:0 10px 20px rgba(0,166,206,.16);transition:.2s ease;}
+    .cloze-btn:hover{transform:translateY(-2px);box-shadow:0 16px 26px rgba(0,166,206,.24);}
+    .cloze-result{margin-top:14px;font-size:.95rem;padding:13px 16px;border-radius:14px;display:none;}
+    .res-ok{background:var(--verd-light);color:#0B6E3E;border:1px solid rgba(24,167,92,.35);}
+    .res-err{background:#FFF0F0;color:#B91C1C;border:1px solid #FCA5A5;}
+
+    .alerta{border-radius:16px;padding:14px 16px;font-size:.95rem;display:flex;align-items:flex-start;gap:10px;margin:14px 0;}
+    .alerta-warn{background:#FFF8E6;border:1px solid #FDE68A;color:#7A4F00;}
+    .alerta-err{background:#FFF0F0;border:1px solid #FCA5A5;color:#B91C1C;}
+    .alerta i{font-size:1.2rem;flex-shrink:0;margin-top:2px;}
+
+    .sit-card{background:#fff;border-radius:22px;border:1px solid rgba(11,11,50,.08);padding:22px;margin-bottom:16px;position:relative;overflow:hidden;transition:.2s ease;box-shadow:0 10px 22px rgba(11,11,50,.06);}
+    .sit-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(11,11,50,.12);}
+    .sit-accent{position:absolute;top:0;left:0;width:6px;height:100%;}
+    .sit-card:nth-child(1) .sit-accent{background:linear-gradient(180deg,var(--cel),var(--verd));}
+    .sit-card:nth-child(2) .sit-accent{background:linear-gradient(180deg,var(--verd),var(--vio));}
+    .sit-card:nth-child(3) .sit-accent{background:linear-gradient(180deg,var(--vio),var(--cel));}
+    .sit-card:nth-child(4) .sit-accent{background:linear-gradient(180deg,var(--cel),var(--vio));}
+    .sit-card:nth-child(5) .sit-accent{background:linear-gradient(180deg,var(--verd),var(--cel));}
+    .sit-num{font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--texto2);margin-bottom:5px;}
+    .sit-title{font-size:1.18rem;font-weight:900;color:var(--azul);margin-bottom:8px;}
+    .sit-desc{font-size:.98rem;color:var(--texto2);line-height:1.62;margin-bottom:12px;}
+    .sit-tags{display:flex;gap:7px;flex-wrap:wrap;}
+    .sit-tag{font-size:.78rem;padding:4px 10px;border-radius:999px;font-weight:900;}
+    .tag-cel{background:var(--cel-light);color:#006D88;}
+    .tag-verd{background:var(--verd-light);color:#0B6E3E;}
+    .tag-vio{background:var(--vio-light);color:#4A2D78;}
+
+    .situation{border-radius:28px;padding:4px;background:linear-gradient(90deg,var(--cel),var(--verd),var(--vio));box-shadow:var(--sombra);}
+    .situation-inner{border-radius:24px;overflow:hidden;background:white;}
+    .situation-head{padding:20px;text-align:center;color:white;background:linear-gradient(90deg,var(--cel),var(--verd),var(--vio));font-weight:900;font-size:1.35rem;}
+    .situation-body{padding:24px;display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:center;}
+    .fake-img{min-height:240px;border-radius:22px;display:grid;place-items:center;text-align:center;color:white;background:radial-gradient(circle at 24% 20%,rgba(255,255,255,.24),transparent 24%),linear-gradient(135deg,#0B0B32,#00A6CE 48%,#18A75C);font-size:4rem;box-shadow:0 12px 24px rgba(11,11,50,.18);}
+    .situation-body h3{margin:0 0 10px;color:var(--azul);font-size:1.65rem;}
+    .situation-body p{margin:0 0 14px;line-height:1.7;color:#445066;}
+    .mini-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+    .tag{display:inline-flex;padding:7px 10px;border-radius:999px;font-size:.86rem;font-weight:900;background:#F4F7FB;color:var(--azul);border:1px solid rgba(11,11,50,.08);}
+    .tag.cel{background:#E6FAFF;color:#007C9B;}.tag.ver{background:#EAFBF3;color:#0B7A44;}.tag.vio{background:#F2ECFF;color:#5A368F;}
+    .cta-line{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:999px;color:white;font-weight:900;background:linear-gradient(90deg,var(--cel),var(--verd),var(--vio));box-shadow:0 10px 20px rgba(11,11,50,.14);}
+
+    .checklist{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+    .checklist li{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid rgba(11,11,50,.08);border-radius:18px;padding:15px;cursor:pointer;transition:.2s ease;user-select:none;box-shadow:0 10px 20px rgba(11,11,50,.06);}
+    .checklist li:hover{transform:translateY(-3px);box-shadow:0 16px 28px rgba(11,11,50,.12);}
+    .checklist li.done{background:var(--verd-light);border-color:rgba(24,167,92,.35);}
+    .checklist li.done .chk-icon{color:var(--verd);}
+    .checklist li.done .chk-label{color:#0B6E3E;font-weight:800;}
+    .chk-icon{font-size:1.25rem;color:#B9C2D0;flex-shrink:0;margin-top:2px;transition:.2s;}
+    .chk-label{line-height:1.45;font-size:.95rem;}
+    .progress-bar-wrap{background:var(--gris2);border-radius:999px;height:10px;margin:22px 0 8px;overflow:hidden;}
+    .progress-bar{background:linear-gradient(90deg,var(--cel),var(--verd));height:100%;border-radius:999px;transition:width .35s ease;}
+    #chk-progress{font-size:.95rem;color:var(--texto2);margin-top:6px;font-weight:800;}
+
+    .footer{background:var(--azul);color:white;margin-top:60px;padding:34px 0;}
+    .footer-inner{width:min(1200px,94%);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;}
+    .footer p{margin:0;line-height:1.6;color:rgba(255,255,255,.84);}
+
+    @media (max-width:980px){
+      .hero-grid,.grid-2,.grid-3,.grid-4,.situation-body{grid-template-columns:1fr;}
+      .hero-grid{padding:36px;}
+      .logic-level{grid-template-columns:70px 1fr;}
+      .logic-tag{grid-column:2;justify-self:start;}
+      .ptabla{font-size:.86rem;}
+    }
+
+    @media (max-width:720px){
+      .nav{align-items:flex-start;flex-direction:column;}
+      .brand{min-width:0;}
+      .navlinks{justify-content:flex-start;width:100%;overflow:auto;flex-wrap:nowrap;padding-bottom:4px;}
+      .hero{margin-top:18px;border-radius:24px;}
+      .hero-grid{padding:26px;}
+      .section-head{align-items:flex-start;flex-direction:column;}
+      .flow-wrap{flex-direction:column;align-items:stretch;}
+      .flow-node{max-width:none;width:100%;}
+      .flow-arr{justify-content:center;transform:rotate(90deg);padding:0;height:22px;}
+      .logic-level{grid-template-columns:1fr;text-align:left;}
+      .logic-level:not(:last-child)::after{left:50%;transform:translateX(-50%);}
+      .logic-tag{grid-column:auto;justify-self:start;}
+      .checklist{grid-template-columns:1fr;}
+      .fake-img{min-height:180px;}
+      .tab-content{padding:20px;}
+    }
+  .ti{font-style:normal;display:inline-block;min-width:.2em;}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="brand" href="#inicio">
+        <span class="brand-badge">⚽</span>
+        <span>
+          <strong>PISATÓN 2026</strong>
+          <span>Cuestionarios en Moodle</span>
+        </span>
+      </a>
+      <div class="navlinks">
+        <a href="#sistema">Sistema</a>
+        <a href="#banco">Banco</a>
+        <a href="#permisos">Permisos</a>
+        <a href="#tipos">Tipos</a>
+        <a href="#cloze">Cloze</a>
+        <a href="#cuestionario">Cuestionario</a>
+        <a href="#aleatorias">Aleatorias</a>
+        <a href="#situaciones">Situaciones</a>
+        <a href="#fichas">Fichas</a>
+        <a href="#checklist">Checklist</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="pulse"></span> PISATÓN 2026 · Moodle</span>
+        <h1>Cuestionarios en Moodle para <em>PISATÓN</em></h1>
+        <p>Una guía visual para explicar y recorrer el diseño de cuestionarios: desde situaciones problemáticas integrales, con categorías por situación y etiquetas para áreas, dificultad, habilidades y tipos de pregunta.</p>
+      </div>
+      <div class="hero-card">
+        <div class="terminal">
+          <div class="terminal-head"><span class="dot c1"></span><span class="dot c2"></span><span class="dot c3"></span></div>
+          <div class="terminal-body">
+            <div><span class="cyan">BancoPreguntas</span> = repositorio();</div>
+            <div><span class="green">Categorias</span> = situaciones(BancoPreguntas);</div>
+            <div><span class="violet">Etiquetas</span> = clasificar(area,dificultad);</div>
+            <div><span class="violet">Preguntas</span> = crear(Categorias);</div>
+            <div><span class="orange">Cuestionario</span> = usar(Preguntas);</div>
+            <div>Configuracion = definir_reglas();</div>
+            <div>Calificacion = evaluar(Intento);</div>
+            <br />
+            <div>// Idea central</div>
+            <div>Primero ordenamos.</div>
+            <div>Después evaluamos.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="sistema">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Bloque 1</span>
+          <h2 class="section-title">La lógica del sistema Moodle</h2>
+        </div>
+        <span class="pill">🧠 Pensarlo como sistema</span>
+      </div>
+
+      <div class="flow-wrap">
+        <div class="flow-node c-cel"><span class="fn-emoji">🗄️</span>Banco de Preguntas<span class="fn-sub">Base de datos</span></div>
+        <div class="flow-arr"><i class="ti ti-chevron-right"></i></div>
+        <div class="flow-node"><span class="fn-emoji">📂</span>Categorías<span class="fn-sub">Colecciones</span></div>
+        <div class="flow-arr"><i class="ti ti-chevron-right"></i></div>
+        <div class="flow-node"><span class="fn-emoji">❓</span>Preguntas<span class="fn-sub">Registros</span></div>
+        <div class="flow-arr"><i class="ti ti-chevron-right"></i></div>
+        <div class="flow-node c-verd"><span class="fn-emoji">📋</span>Cuestionario<span class="fn-sub">Aplicación</span></div>
+        <div class="flow-arr"><i class="ti ti-chevron-right"></i></div>
+        <div class="flow-node"><span class="fn-emoji">▶️</span>Intento<span class="fn-sub">Ejecución</span></div>
+        <div class="flow-arr"><i class="ti ti-chevron-right"></i></div>
+        <div class="flow-node c-vio"><span class="fn-emoji">🏆</span>Calificación<span class="fn-sub">Salida</span></div>
+      </div>
+
+      <div class="quote-block">“En PISATÓN conviene pensar las categorías como situaciones problemáticas. Las áreas del saber, la dificultad y el tipo de pregunta funcionan mejor como etiquetas que permiten filtrar sin fragmentar el problema.”</div>
+
+      <div class="grid grid-3">
+        <div class="card"><div class="icon"><i class="ti ti-database"></i></div><h3>Banco de Preguntas</h3><p>El corazón del trabajo. Repositorio donde viven las preguntas, organizadas por situaciones problemáticas.</p></div>
+        <div class="card"><div class="icon"><i class="ti ti-folder"></i></div><h3>Categorías</h3><p>Funcionan como carpetas de situación: S01_HinchadaViajera, S02_HidratacionFinal, S03_NoticiaFinal.</p></div>
+        <div class="card"><div class="icon"><i class="ti ti-tags"></i></div><h3>Etiquetas</h3><p>Permiten clasificar cada pregunta por área, dificultad, habilidad, tipo e instancia sin separar la situación.</p></div>
+      </div>
+    </section>
+
+    <section id="banco">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Bloque 2</span>
+          <h2 class="section-title">Banco de Preguntas</h2>
+        </div>
+        <span class="pill">🗂️ Ordenar para reutilizar</span>
+      </div>
+
+      <div class="tab-container">
+        <div class="tab-nav">
+          <button class="tab-btn active" onclick="switchTab(this,'org')">Organización PISATÓN</button>
+          <button class="tab-btn" onclick="switchTab(this,'nombres')">Nombres técnicos</button>
+          <button class="tab-btn" onclick="switchTab(this,'acciones')">Acciones</button>
+          <button class="tab-btn" onclick="switchTab(this,'importar')">Exportar / Importar</button>
+        </div>
+
+        <div id="tab-org" class="tab-content active">
+          <p style="color:var(--texto2);margin-bottom:16px;">Estructura sugerida del banco para PISATÓN 2026, organizada por <strong>situaciones problemáticas integrales</strong>:</p>
+          <div class="folder-tree">
+📁 <strong style="color:var(--azul)">PISATON_2026</strong><br />
+&nbsp;&nbsp;📂 S01_HinchadaViajera<br />
+&nbsp;&nbsp;&nbsp;&nbsp;📄 Preguntas de porcentaje · lectura · toma de decisiones · Cloze integral<br />
+&nbsp;&nbsp;📂 S02_HidratacionFinal<br />
+&nbsp;&nbsp;&nbsp;&nbsp;📄 Preguntas de ciencias · cálculo · interpretación de datos · Cloze integral<br />
+&nbsp;&nbsp;📂 S03_NoticiaDeLaFinal<br />
+&nbsp;&nbsp;&nbsp;&nbsp;📄 Preguntas de comprensión lectora · hecho/opinión · inferencias<br />
+&nbsp;&nbsp;📂 S04_EnergiaDelEstadio<br />
+&nbsp;&nbsp;&nbsp;&nbsp;📄 Preguntas de ambiente · porcentajes · consumo energético<br />
+&nbsp;&nbsp;📂 S05_EstadisticasDelPartido<br />
+&nbsp;&nbsp;&nbsp;&nbsp;📄 Preguntas de tablas · gráficos · promedios · comparación de datos
+          </div>
+          <div class="quote-block">“La categoría conserva unida la situación. Las etiquetas permiten recuperar las preguntas por Matemática, Lengua, Ciencias, dificultad o tipo sin romper la unidad del problema.”</div>
+          <div class="mini-card-grid">
+            <div class="mini-card mc-cel"><i class="ti ti-folder"></i><strong>Categoría</strong><p>Representa la situación problemática: S01_HinchadaViajera.</p></div>
+            <div class="mini-card mc-ver"><i class="ti ti-tags"></i><strong>Etiquetas de área</strong><p>Matematica, Lengua, Ciencias.</p></div>
+            <div class="mini-card mc-vio"><i class="ti ti-chart-dots"></i><strong>Etiquetas de habilidad</strong><p>Porcentaje, HechoOpinion, InterpretacionDatos, Calculo.</p></div>
+            <div class="mini-card mc-cel"><i class="ti ti-stairs"></i><strong>Etiquetas de dificultad</strong><p>Facil, Media, Dificil, Desafio.</p></div>
+          </div>
+        </div>
+
+        <div id="tab-nombres" class="tab-content">
+          <p style="color:var(--texto2);margin-bottom:16px;">Convención sugerida: <code style="background:var(--cel-light);color:#005F7A;padding:4px 9px;border-radius:8px;font-weight:900;">SITUACION_AREA_HABILIDAD_NUMERO_Descripción</code></p>
+          <table class="nombre-table">
+            <tr><th>Nombre técnico</th><th>Categoría</th><th>Etiquetas sugeridas</th></tr>
+            <tr><td class="mono">S01_MAT_POR_001_MenoresHinchada</td><td>S01_HinchadaViajera</td><td>Matematica · Porcentaje · Facil · OpcionMultiple</td></tr>
+            <tr><td class="mono">S01_LEN_OPI_002_ComodidadViaje</td><td>S01_HinchadaViajera</td><td>Lengua · HechoOpinion · Media · OpcionMultiple</td></tr>
+            <tr><td class="mono">S01_CLOZE_INT_003_HinchadaViajera</td><td>S01_HinchadaViajera</td><td>Cloze · Matematica · Lengua · Fija</td></tr>
+            <tr><td class="mono">S02_CIE_DAT_001_RiesgoHidratacion</td><td>S02_HidratacionFinal</td><td>Ciencias · InterpretacionDatos · Media</td></tr>
+            <tr><td class="mono">S02_MAT_NUM_002_PerdidaLiquidos</td><td>S02_HidratacionFinal</td><td>Matematica · Calculo · Numerica · Aleatoria</td></tr>
+            <tr><td class="mono">S02_CLOZE_INT_003_HidratacionFinal</td><td>S02_HidratacionFinal</td><td>Cloze · Ciencias · Matematica · Dificil</td></tr>
+          </table>
+          <div class="quote-block">“El nombre técnico indica de qué situación viene la pregunta; las etiquetas indican qué área, habilidad, dificultad y tipo de pregunta representa.”</div>
+        </div>
+
+        <div id="tab-acciones" class="tab-content">
+          <div class="mini-card-grid">
+            <div class="mini-card mc-cel"><i class="ti ti-eye"></i><strong>Vista previa</strong><p>Ver la pregunta como estudiante antes de usarla.</p></div>
+            <div class="mini-card mc-ver"><i class="ti ti-copy"></i><strong>Duplicar</strong><p>Crear una variante sin modificar el original.</p></div>
+            <div class="mini-card mc-vio"><i class="ti ti-arrows-move"></i><strong>Mover</strong><p>Cambiar la pregunta de categoría.</p></div>
+            <div class="mini-card mc-cel"><i class="ti ti-edit"></i><strong>Editar</strong><p>Modificar texto, opciones, clave o retroalimentación.</p></div>
+            <div class="mini-card mc-ver"><i class="ti ti-refresh"></i><strong>Aleatorias</strong><p>Moodle elige N preguntas de una categoría por estudiante.</p></div>
+            <div class="mini-card mc-warn"><i class="ti ti-alert-triangle"></i><strong>Antes de editar</strong><p>Si la pregunta ya fue usada, conviene duplicarla primero.</p></div>
+          </div>
+        </div>
+
+        <div id="tab-importar" class="tab-content">
+          <div class="grid grid-2" style="margin-bottom:18px;">
+            <div class="mini-card mc-cel"><i class="ti ti-download"></i><strong>Exportar</strong><p>Banco de Preguntas → elegir categoría → Exportar → descargar archivo.</p></div>
+            <div class="mini-card mc-ver"><i class="ti ti-upload"></i><strong>Importar</strong><p>Aula de destino → Banco de Preguntas → Importar → subir archivo.</p></div>
+          </div>
+          <table class="ptabla">
+            <tr><th>Formato</th><th>Cuándo usarlo</th></tr>
+            <tr><td class="mono">Moodle XML</td><td>El más completo. Conserva categorías, retroalimentación y recursos. <strong>Recomendado.</strong></td></tr>
+            <tr><td class="mono">GIFT</td><td>Útil cuando se quieren escribir preguntas en texto plano.</td></tr>
+            <tr><td class="mono">Aiken</td><td>Simple para opción múltiple, pero muy limitado.</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="permisos">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Bloque 3</span>
+          <h2 class="section-title">¿Puedo usar bancos de preguntas de otras personas?</h2>
+        </div>
+        <span class="pill">🔐 Permisos, contextos y reutilización</span>
+      </div>
+
+      <div class="quote-block">“Sí, se pueden usar bancos de preguntas de otras personas, siempre que Moodle lo permita por permisos o que se realice un proceso de exportación e importación.”</div>
+
+      <div class="grid grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <div class="icon"><i class="ti ti-share"></i></div>
+          <h3>Cuando hay permisos</h3>
+          <p>Si las preguntas están guardadas en un contexto compartido, como una categoría de cursos o el sistema, pueden ser usadas por otros docentes con permisos adecuados.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><i class="ti ti-lock"></i></div>
+          <h3>Cuando no hay acceso directo</h3>
+          <p>Si las preguntas están dentro del curso de otro profesor o de un aula antigua sin permisos activos, no se ven directamente desde el curso nuevo.</p>
+        </div>
+      </div>
+
+      <div class="tab-container">
+        <div class="tab-nav">
+          <button class="tab-btn active" onclick="switchTab(this,'perm-contextos')">Contextos Moodle</button>
+          <button class="tab-btn" onclick="switchTab(this,'perm-si')">Cuándo sí puedo usar</button>
+          <button class="tab-btn" onclick="switchTab(this,'perm-no')">Cuándo no puedo usar</button>
+          <button class="tab-btn" onclick="switchTab(this,'perm-metodos')">Métodos de transferencia</button>
+        </div>
+
+        <div id="tab-perm-contextos" class="tab-content active">
+          <p style="color:var(--texto2);margin-bottom:16px;">Moodle maneja los bancos de preguntas mediante <strong>contextos</strong>. El acceso depende de dónde están guardadas las preguntas y del rol que tiene cada persona en la plataforma.</p>
+          <div class="flow-wrap">
+            <div class="flow-node c-vio"><span class="fn-emoji">🌐</span>Sistema<span class="fn-sub">Nivel global</span></div>
+            <div class="flow-arr"><i class="ti ti-chevron-right"></i></div>
+            <div class="flow-node c-cel"><span class="fn-emoji">🏫</span>Categoría<span class="fn-sub">Facultad / área</span></div>
+            <div class="flow-arr"><i class="ti ti-chevron-right"></i></div>
+            <div class="flow-node c-verd"><span class="fn-emoji">📚</span>Curso<span class="fn-sub">Aula específica</span></div>
+            <div class="flow-arr"><i class="ti ti-chevron-right"></i></div>
+            <div class="flow-node"><span class="fn-emoji">📝</span>Actividad<span class="fn-sub">Cuestionario</span></div>
+          </div>
+          <div class="alerta alerta-warn"><i class="ti ti-info-circle"></i><span>Cuanto más alto es el contexto donde se guarda el banco, más posibilidades hay de compartirlo. Cuanto más específico es el contexto, más restringido suele ser el acceso.</span></div>
+        </div>
+
+        <div id="tab-perm-si" class="tab-content">
+          <div class="mini-card-grid">
+            <div class="mini-card mc-ver"><i class="ti ti-building-community"></i><strong>Compartidos a nivel de categoría</strong><p>Si un administrador subió preguntas a una categoría superior, por ejemplo “Facultad de Ingeniería”, los docentes con permisos en esa categoría pueden usarlas directamente.</p></div>
+            <div class="mini-card mc-cel"><i class="ti ti-world"></i><strong>Compartidos a nivel sistema</strong><p>Si el banco está disponible a nivel sistema, puede ser usado en distintos cursos según los permisos definidos por la institución.</p></div>
+            <div class="mini-card mc-vio"><i class="ti ti-books"></i><strong>Tus propios cursos actuales</strong><p>Si tenés rol de profesor editor en ambas aulas y pertenecen al mismo entorno Moodle, podés reutilizar preguntas o transferirlas con herramientas internas.</p></div>
+          </div>
+        </div>
+
+        <div id="tab-perm-no" class="tab-content">
+          <div class="mini-card-grid">
+            <div class="mini-card mc-warn"><i class="ti ti-user-lock"></i><strong>Cursos de otros profesores</strong><p>Si las preguntas están guardadas en el contexto de curso de otro docente, Moodle suele bloquear el acceso por privacidad y seguridad.</p></div>
+            <div class="mini-card mc-warn"><i class="ti ti-archive"></i><strong>Cursos pasados u ocultos</strong><p>Si perdiste el rol de profesor editor en un aula antigua, es probable que ya no veas ese banco desde un curso nuevo.</p></div>
+            <div class="mini-card mc-warn"><i class="ti ti-shield-lock"></i><strong>Permisos institucionales limitados</strong><p>Aunque las preguntas existan, no siempre se pueden ver, copiar o importar si el rol asignado no habilita esas acciones.</p></div>
+          </div>
+        </div>
+
+        <div id="tab-perm-metodos" class="tab-content">
+          <div class="grid grid-2">
+            <div class="example">
+              <div class="example-head">Método A · Exportar e importar</div>
+              <div class="example-body">
+                <p><strong>Ideal para:</strong> compartir con colegas o llevar preguntas a otra institución.</p>
+                <ol style="padding-left:20px;color:var(--texto2);line-height:1.8;">
+                  <li>En el curso de origen, ir a <strong>Banco de preguntas → Exportar</strong>.</li>
+                  <li>Seleccionar formato <strong>Moodle XML</strong>.</li>
+                  <li>Descargar el archivo.</li>
+                  <li>En el curso de destino, ir a <strong>Banco de preguntas → Importar</strong>.</li>
+                  <li>Subir el archivo XML y revisar categorías, imágenes y respuestas.</li>
+                </ol>
+              </div>
+            </div>
+            <div class="example">
+              <div class="example-head">Método B · Importar componentes</div>
+              <div class="example-body">
+                <p><strong>Ideal para:</strong> copiar bancos entre aulas propias dentro del mismo Moodle.</p>
+                <ol style="padding-left:20px;color:var(--texto2);line-height:1.8;">
+                  <li>Entrar al curso nuevo.</li>
+                  <li>Ir a <strong>Importar</strong> desde el menú de administración.</li>
+                  <li>Buscar y seleccionar el curso anterior.</li>
+                  <li>Desmarcar todo y dejar activo solo <strong>Banco de preguntas</strong>.</li>
+                  <li>Finalizar el asistente y revisar el banco copiado.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <div class="alerta alerta-warn"><i class="ti ti-alert-circle"></i><span>La disponibilidad exacta de estas opciones depende de la versión de Moodle, del tema visual usado y de los permisos asignados por la administración de la plataforma.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tipos">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Bloque 4</span>
+          <h2 class="section-title">Tipos de preguntas</h2>
+        </div>
+        <span class="pill">🧩 Elegir según la habilidad</span>
+      </div>
+
+      <div class="example" style="margin-bottom:22px;">
+        <div class="example-head">Panorama de tipos de preguntas</div>
+        <div class="example-body" style="padding:0;overflow:auto;">
+          <table class="ptabla">
+            <thead><tr><th>Tipo</th><th>Descripción</th><th>Uso en PISATÓN</th><th>Autocorrección</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Opción múltiple</strong></td><td>Una o varias respuestas entre opciones.</td><td>Cálculo, interpretación, decisión.</td><td><span class="badge b-ok">Sí ✓</span></td></tr>
+              <tr><td><strong>Verdadero/Falso</strong></td><td>Afirmación clara.</td><td>Verificación rápida.</td><td><span class="badge b-ok">Sí ✓</span></td></tr>
+              <tr><td><strong>Respuesta corta</strong></td><td>Palabra o frase breve.</td><td>Datos concretos: año, país, concepto.</td><td><span class="badge b-med">Parcial</span></td></tr>
+              <tr><td><strong>Numérica</strong></td><td>Número con margen de error.</td><td>Porcentajes, cálculos, medidas.</td><td><span class="badge b-ok">Sí ✓</span></td></tr>
+              <tr><td><strong>Emparejamiento</strong></td><td>Relacionar elementos.</td><td>Clasificación, asociación, causa y efecto.</td><td><span class="badge b-ok">Sí ✓</span></td></tr>
+              <tr><td><strong>Arrastrar sobre texto</strong></td><td>Completar arrastrando palabras.</td><td>Lectura, vocabulario, secuencias.</td><td><span class="badge b-ok">Sí ✓</span></td></tr>
+              <tr><td><strong>Arrastrar sobre imagen</strong></td><td>Ubicar elementos en una imagen.</td><td>Mapas, gráficos, esquemas.</td><td><span class="badge b-ok">Sí ✓</span></td></tr>
+              <tr><td><strong>Ensayo</strong></td><td>Respuesta abierta libre.</td><td>Argumentación u opinión.</td><td><span class="badge b-no">Manual</span></td></tr>
+              <tr><td><strong style="color:var(--vio)">Cloze ⭐</strong></td><td>Múltiples tipos dentro de un texto.</td><td>Situaciones integradas tipo PISA.</td><td><span class="badge b-ok">Sí ✓</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 style="color:var(--azul);margin:0 0 14px;font-size:1.25rem;">Ejemplos con contexto mundialista</h3>
+      <div class="ej-card">
+        <div class="ej-tipo">Opción múltiple · Matemática · Porcentaje</div>
+        <div class="ej-q">Un equipo convirtió 12 goles en un torneo. Su delantero anotó 6. ¿Qué porcentaje de los goles hizo ese jugador?</div>
+        <div class="opciones"><span class="op">A. 25%</span><span class="op ok">B. 50% ✓</span><span class="op">C. 60%</span><span class="op">D. 75%</span></div>
+      </div>
+      <div class="ej-card">
+        <div class="ej-tipo">Numérica · Matemática · Cálculo</div>
+        <div class="ej-q">Un partido dura 90 minutos. Un equipo tuvo la pelota 54 minutos. ¿Qué porcentaje de posesión tuvo?</div>
+        <p style="color:var(--texto2);">Respuesta esperada: <strong style="color:var(--verd)">60</strong> · Margen de tolerancia: ±2 · Unidad: %</p>
+      </div>
+      <div class="ej-card">
+        <div class="ej-tipo">Emparejamiento · Lengua · Reconocimiento</div>
+        <div class="ej-q">Uní cada jugador con su selección:</div>
+        <div class="match-grid"><span class="mkey">Messi</span><span class="mval">Argentina</span><span class="mkey">Mbappé</span><span class="mval">Francia</span><span class="mkey">Neymar</span><span class="mval">Brasil</span></div>
+      </div>
+      <div class="ej-card">
+        <div class="ej-tipo">Verdadero / Falso · Matemática · Promedio</div>
+        <div class="ej-q">Si un equipo convierte 3 goles en 6 partidos, su promedio es de 0,5 goles por partido.</div>
+        <p style="color:var(--verd);font-weight:900;">✓ Verdadero</p>
+        <p style="color:var(--texto2);font-size:.92rem;margin-top:6px;">Atención: no abusar de este tipo porque tiene 50% de probabilidad de acierto al azar.</p>
+      </div>
+      <div class="ej-card">
+        <div class="ej-tipo">Respuesta corta · Lengua · Dato concreto</div>
+        <div class="ej-q">¿Qué país ganó el Mundial 2022?</div>
+        <p style="color:var(--texto2);">Respuestas aceptadas: <strong>Argentina</strong> / <strong>argentina</strong> / <strong>Selección Argentina</strong></p>
+        <div class="alerta alerta-err"><i class="ti ti-alert-triangle"></i><span>Hay que prever variantes ortográficas; si no, Moodle puede marcar como incorrecta una respuesta correcta.</span></div>
+      </div>
+    </section>
+
+    <section id="cloze">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Bloque 5</span>
+          <h2 class="section-title">Preguntas Cloze</h2>
+        </div>
+        <span class="pill">⚡ Varias preguntas dentro de una</span>
+      </div>
+
+      <div class="quote-block">“Una Cloze es un bloque de código con distintos campos interactivos embebidos. En una pregunta común hay una consigna y una respuesta. En una Cloze hay un texto completo con huecos, opciones y respuestas breves dentro del mismo texto.”</div>
+
+      <div class="tab-container">
+        <div class="tab-nav">
+          <button class="tab-btn active" onclick="switchTab(this,'cl-sintaxis')">Sintaxis</button>
+          <button class="tab-btn" onclick="switchTab(this,'cl-demo')">Demo interactiva</button>
+          <button class="tab-btn" onclick="switchTab(this,'cl-ej1')">Estadísticas</button>
+          <button class="tab-btn" onclick="switchTab(this,'cl-ej2')">Hinchada</button>
+          <button class="tab-btn" onclick="switchTab(this,'cl-ej3')">Hidratación</button>
+        </div>
+
+        <div id="tab-cl-sintaxis" class="tab-content active">
+          <div class="grid grid-3">
+            <div><span class="code-title">SHORTANSWER</span><div class="code-block">Argentina ganó en el año <span class="ck">{1:SHORTANSWER:</span><span class="cv">=2022</span><span class="ck">}</span>.</div><p style="font-size:.92rem;color:var(--texto2);margin-top:8px;">El signo = indica la respuesta correcta.</p></div>
+            <div><span class="code-title">MULTICHOICE</span><div class="code-block">La final fue contra <span class="ck">{1:MULTICHOICE:</span><span class="cv">=Francia</span><span class="cs">~</span>Brasil<span class="cs">~</span>Croacia<span class="ck">}</span>.</div><p style="font-size:.92rem;color:var(--texto2);margin-top:8px;">= marca la correcta. ~ separa distractores.</p></div>
+            <div><span class="code-title">NUMERICAL</span><div class="code-block">Participó en el <span class="ck">{1:NUMERICAL:</span><span class="cv">=67</span><span class="cs">:2</span><span class="ck">}</span>% de los goles.</div><p style="font-size:.92rem;color:var(--texto2);margin-top:8px;">67 es la respuesta. 2 es la tolerancia.</p></div>
+          </div>
+          <div class="alerta alerta-err"><i class="ti ti-alert-triangle"></i><span><strong>Regla clave:</strong> nunca pongas saltos de línea dentro de las llaves { }. Si falta una llave o un signo igual, Moodle rompe la pregunta. Siempre probar en vista previa antes de complejizar.</span></div>
+        </div>
+
+        <div id="tab-cl-demo" class="tab-content">
+          <p style="color:var(--texto2);margin-bottom:14px;">Completá la situación mundialista como si fueras estudiante:</p>
+          <div class="cloze-demo">
+            <div class="cloze-line">Durante el torneo, Argentina convirtió <input class="cloze-input" type="number" id="cl1" placeholder="?" /> goles.</div>
+            <div class="cloze-line">Su capitán participó directamente en <input class="cloze-input" type="number" id="cl2" placeholder="?" /> goles.</div>
+            <div class="cloze-line">Esto representa el <select class="cloze-select" id="cl3"><option value="">— elegí —</option><option value="67">67%</option><option value="50">50%</option><option value="40">40%</option><option value="75">75%</option></select> del total.</div>
+            <button class="cloze-btn" onclick="checkCloze()">Verificar respuestas</button>
+            <div id="cloze-res" class="cloze-result"></div>
+          </div>
+        </div>
+
+        <div id="tab-cl-ej1" class="tab-content">
+          <div class="quote-block" style="margin-top:0;">Argentina convirtió 15 goles. Su capitán participó en 10. La posesión promedio fue del 60%.</div>
+          <pre>Argentina convirtió {1:NUMERICAL:=15} goles.
+Su capitán participó en {1:NUMERICAL:=10} goles.
+Esto representa el {1:MULTICHOICE:=67%~50%~40%~75%} del total.
+La posesión promedio fue de {1:SHORTANSWER:=60%}.</pre>
+        </div>
+
+        <div id="tab-cl-ej2" class="tab-content">
+          <div class="quote-block" style="margin-top:0;">Una hinchada compró 800 entradas. El 25% son menores. Cada entrada cuesta $40.</div>
+          <pre>La hinchada compró {1:NUMERICAL:=800} entradas.
+El {1:MULTICHOICE:=25%~10%~50%~75%} son menores de 18 años.
+Entradas para menores: {1:NUMERICAL:=200}.
+Costo total: $ {1:NUMERICAL:=32000:100}.</pre>
+        </div>
+
+        <div id="tab-cl-ej3" class="tab-content">
+          <div class="quote-block" style="margin-top:0;">Partido de 90 min a 32°C y 70% de humedad. El jugador pierde 1,5 l/hora. El equipo médico recomienda 250 ml cada 20 minutos.</div>
+          <pre>El partido dura {1:NUMERICAL:=90} minutos.
+El jugador pierde {1:NUMERICAL:=2.25:0.1} litros durante el partido.
+Debería tomar agua {1:NUMERICAL:=4} veces.
+La condición climática es {1:MULTICHOICE:=riesgosa~ideal~moderada} para entrenar.</pre>
+          <p style="color:var(--texto2);margin-top:12px;"><i class="ti ti-bulb" style="color:var(--vio);"></i> Esta situación cruza Ciencias y Matemática dentro de una misma Cloze.</p>
+        </div>
+      </div>
+
+
+      <div class="example" style="margin-top:22px;">
+        <div class="example-head">¿Querés aprender más sobre Cloze?</div>
+        <div class="example-body">
+          <p>La sintaxis Cloze permite mucho más que completar espacios: se pueden agregar retroalimentaciones, varias respuestas correctas, puntajes parciales, tolerancias numéricas, opciones verticales, horizontales, barajadas y selección múltiple.</p>
+          <p style="margin-top:10px;">
+            <a class="btn btn-primary" href="cloze_avanzado_pisaton_2026.html">
+              Abrir guía avanzada de Cloze
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cuestionario">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Bloque 6</span>
+          <h2 class="section-title">Configuración del cuestionario</h2>
+        </div>
+        <span class="pill">⚙️ Reglas del recorrido</span>
+      </div>
+
+      <div class="accordion"><div class="acc-header" onclick="toggleAcc(this)"><div class="acc-num">1</div><div class="acc-title">Nombre y descripción</div><i class="ti ti-chevron-down acc-chevron"></i></div><div class="acc-body"><p><strong>Nombre:</strong> debe ser claro para el estudiante. Ejemplo: <em style="color:var(--cel)">Simulador PISATÓN 2026 · Mundial de Fútbol</em>.</p><p><strong>Descripción:</strong> anticipa qué va a hacer, no solo “respondé el cuestionario”. Incluye contexto, áreas y tipo de tareas.</p></div></div>
+      <div class="accordion"><div class="acc-header" onclick="toggleAcc(this)"><div class="acc-num">2</div><div class="acc-title">Temporalización y límite de tiempo</div><i class="ti ti-chevron-down acc-chevron"></i></div><div class="acc-body"><p>Permite configurar apertura, cierre y tiempo máximo por intento.</p><div class="alerta alerta-warn"><i class="ti ti-clock"></i><span>En propuestas tipo PISA, donde hay lectura e interpretación, el tiempo debe acompañar el tipo de tarea. Un tiempo muy corto genera ansiedad y no permite lectura profunda.</span></div></div></div>
+      <div class="accordion"><div class="acc-header" onclick="toggleAcc(this)"><div class="acc-num">3</div><div class="acc-title">Intentos y calificación</div><i class="ti ti-chevron-down acc-chevron"></i></div><div class="acc-body"><p>Se define cuántos intentos se permiten y qué nota queda registrada.</p><div class="grid grid-2"><div class="mini-card mc-cel"><strong>Calificación más alta</strong><p>Útil para práctica formativa.</p></div><div class="mini-card mc-ver"><strong>Primer intento</strong><p>Útil para instancia evaluativa.</p></div><div class="mini-card mc-vio"><strong>Último intento</strong><p>Útil para trabajo iterativo.</p></div><div class="mini-card"><strong>Promedio</strong><p>Útil para medir consistencia.</p></div></div></div></div>
+      <div class="accordion"><div class="acc-header" onclick="toggleAcc(this)"><div class="acc-num">4</div><div class="acc-title">Retroalimentación y revisión</div><i class="ti ti-chevron-down acc-chevron"></i></div><div class="acc-body"><p><strong>Inmediata:</strong> el estudiante sabe enseguida si respondió bien. Útil para práctica formativa.</p><p><strong>Diferida:</strong> primero responde todo y después recibe la devolución. Recomendada para instancias evaluativas.</p><div class="alerta alerta-err"><i class="ti ti-alert-circle"></i><span>Si se muestran las respuestas correctas demasiado pronto, luego no conviene reutilizar el cuestionario como instancia evaluativa.</span></div></div></div>
+      <div class="accordion"><div class="acc-header" onclick="toggleAcc(this)"><div class="acc-num">5</div><div class="acc-title">Preguntas aleatorias</div><i class="ti ti-chevron-down acc-chevron"></i></div><div class="acc-body"><p>Moodle puede elegir preguntas al azar de una categoría. Si una categoría tiene 20 preguntas, se puede pedir que elija 5 por estudiante.</p><p><strong>Ventajas:</strong> cada estudiante recibe una combinación distinta, se reduce la copia y se hace más dinámica la evaluación. <strong>Condición:</strong> el banco debe estar bien organizado.</p></div></div>
+    </section>
+
+    <section id="aleatorias">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Bloque 7</span>
+          <h2 class="section-title">Preguntas fijas, aleatorias y etiquetas</h2>
+        </div>
+        <span class="pill">🎲 Diseñar cuestionarios únicos y equilibrados</span>
+      </div>
+
+      <div class="quote-block">“Un cuestionario puede combinar preguntas obligatorias para todos con preguntas aleatorias tomadas del Banco de Preguntas. Así se garantiza una base común y, al mismo tiempo, se reducen copias o repeticiones exactas entre estudiantes.”</div>
+
+      <div class="grid grid-3" style="margin-bottom:18px;">
+        <div class="card">
+          <div class="icon"><i class="ti ti-pin"></i></div>
+          <h3>Preguntas fijas</h3>
+          <p>Son preguntas específicas que todos los estudiantes responden. Sirven para evaluar conceptos centrales o habilidades obligatorias.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><i class="ti ti-dice-5"></i></div>
+          <h3>Preguntas aleatorias</h3>
+          <p>Moodle toma preguntas al azar desde una categoría. Cada estudiante puede recibir una combinación distinta.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><i class="ti ti-tags"></i></div>
+          <h3>Etiquetas</h3>
+          <p>Permiten filtrar preguntas por criterios transversales: dificultad, tipo, unidad, eje, instancia o propósito.</p>
+        </div>
+      </div>
+
+      <div class="tab-container">
+        <div class="tab-nav">
+          <button class="tab-btn active" onclick="switchTab(this,'mix-fijas')">Fijas + aleatorias</button>
+          <button class="tab-btn" onclick="switchTab(this,'mix-categorias')">Varias categorías</button>
+          <button class="tab-btn" onclick="switchTab(this,'mix-tags')">Etiquetas</button>
+          <button class="tab-btn" onclick="switchTab(this,'mix-ejemplo')">Ejemplo PISATÓN</button>
+        </div>
+
+        <div id="tab-mix-fijas" class="tab-content active">
+          <h3 style="color:var(--azul);margin:0 0 12px;font-size:1.22rem;">1. Cómo mezclar preguntas fijas y aleatorias</h3>
+          <p style="color:var(--texto2);margin-bottom:16px;">Esta combinación es ideal cuando se quiere que todos respondan algunos conceptos obligatorios, pero que cada intento tenga una parte diferente.</p>
+
+          <div class="flow-wrap" style="margin-bottom:18px;">
+            <div class="flow-node c-cel"><span class="fn-emoji">📌</span>Fijas<span class="fn-sub">Iguales para todos</span></div>
+            <div class="flow-arr"><i class="ti ti-plus"></i></div>
+            <div class="flow-node c-verd"><span class="fn-emoji">🎲</span>Aleatorias<span class="fn-sub">Distintas por intento</span></div>
+            <div class="flow-arr"><i class="ti ti-equal"></i></div>
+            <div class="flow-node c-vio"><span class="fn-emoji">📝</span>Cuestionario<span class="fn-sub">Común + variable</span></div>
+          </div>
+
+          <div class="accordion"><div class="acc-header" onclick="toggleAcc(this)"><div class="acc-num">1</div><div class="acc-title">Entrar a Editar cuestionario</div><i class="ti ti-chevron-down acc-chevron"></i></div><div class="acc-body"><p>Ingresar al cuestionario y seleccionar la opción <strong>Editar cuestionario</strong>. Allí se administra la lista de preguntas que verá el estudiante.</p></div></div>
+          <div class="accordion"><div class="acc-header" onclick="toggleAcc(this)"><div class="acc-num">2</div><div class="acc-title">Agregar preguntas fijas</div><i class="ti ti-chevron-down acc-chevron"></i></div><div class="acc-body"><p>Hacer clic en <strong>Agregar → del Banco de preguntas</strong>. Seleccionar las preguntas específicas que todos los estudiantes deben responder y agregarlas al cuestionario.</p></div></div>
+          <div class="accordion"><div class="acc-header" onclick="toggleAcc(this)"><div class="acc-num">3</div><div class="acc-title">Agregar preguntas aleatorias</div><i class="ti ti-chevron-down acc-chevron"></i></div><div class="acc-body"><p>Volver a hacer clic en <strong>Agregar → una pregunta aleatoria</strong>. Elegir la categoría del Banco de Preguntas y definir cuántas preguntas tomará Moodle al azar.</p></div></div>
+          <div class="accordion"><div class="acc-header" onclick="toggleAcc(this)"><div class="acc-num">4</div><div class="acc-title">Organizar el orden</div><i class="ti ti-chevron-down acc-chevron"></i></div><div class="acc-body"><p>En la lista del cuestionario se verán las preguntas fijas numeradas y las aleatorias identificadas con un ícono de dado. Se pueden arrastrar y soltar para cambiar el orden.</p></div></div>
+          <div class="accordion"><div class="acc-header" onclick="toggleAcc(this)"><div class="acc-num">5</div><div class="acc-title">Activar barajado general</div><i class="ti ti-chevron-down acc-chevron"></i></div><div class="acc-body"><p>Si se marca la opción <strong>Barajar</strong>, Moodle puede mezclar preguntas fijas y aleatorias. Así cada estudiante puede ver las preguntas en posiciones distintas.</p><div class="alerta alerta-warn"><i class="ti ti-info-circle"></i><span>El barajado ayuda a diversificar los intentos, pero conviene revisar que el orden no rompa la comprensión de una situación que necesita una secuencia determinada.</span></div></div></div>
+        </div>
+
+        <div id="tab-mix-categorias" class="tab-content">
+          <h3 style="color:var(--azul);margin:0 0 12px;font-size:1.22rem;">2. Agregar preguntas aleatorias de más de una categoría</h3>
+          <p style="color:var(--texto2);margin-bottom:16px;">Moodle no permite elegir varias categorías en un solo bloque aleatorio. La solución es agregar varios bloques aleatorios, uno por cada categoría.</p>
+
+          <div class="example">
+            <div class="example-head">Paso a paso</div>
+            <div class="example-body">
+              <ol style="padding-left:20px;color:var(--texto2);line-height:1.85;">
+                <li>Ir a <strong>Editar cuestionario</strong>.</li>
+                <li>Hacer clic en <strong>Agregar → una pregunta aleatoria</strong>.</li>
+                <li>Elegir la <strong>Categoría A</strong>, por ejemplo: <em>Unidad 1 · Conceptos</em>.</li>
+                <li>Seleccionar cuántas preguntas tomar de esa categoría, por ejemplo: <strong>3 preguntas</strong>.</li>
+                <li>Volver a hacer clic en <strong>Agregar → una pregunta aleatoria</strong>.</li>
+                <li>Elegir la <strong>Categoría B</strong>, por ejemplo: <em>Unidad 2 · Ejercicios prácticos</em>.</li>
+                <li>Seleccionar cuántas preguntas tomar, por ejemplo: <strong>2 preguntas</strong>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="flow-wrap" style="margin-top:18px;">
+            <div class="flow-node c-cel"><span class="fn-emoji">📂</span>Categoría A<span class="fn-sub">3 preguntas</span></div>
+            <div class="flow-arr"><i class="ti ti-plus"></i></div>
+            <div class="flow-node c-verd"><span class="fn-emoji">📂</span>Categoría B<span class="fn-sub">2 preguntas</span></div>
+            <div class="flow-arr"><i class="ti ti-equal"></i></div>
+            <div class="flow-node c-vio"><span class="fn-emoji">📝</span>Total<span class="fn-sub">5 preguntas</span></div>
+          </div>
+
+          <div class="quote-block">Resultado: cada estudiante tendrá un cuestionario de 5 preguntas en total: 3 de la Categoría A y 2 de la Categoría B, seleccionadas al azar e independientes entre sí.</div>
+        </div>
+
+        <div id="tab-mix-tags" class="tab-content">
+          <h3 style="color:var(--azul);margin:0 0 12px;font-size:1.22rem;">3. Uso de etiquetas en preguntas aleatorias</h3>
+          <p style="color:var(--texto2);margin-bottom:16px;">Las etiquetas permiten clasificar preguntas cruzando criterios, sin importar la categoría física donde estén guardadas.</p>
+
+          <div class="grid grid-2" style="margin-bottom:18px;">
+            <div class="example">
+              <div class="example-head">Cómo configurar etiquetas</div>
+              <div class="example-body">
+                <ol style="padding-left:20px;color:var(--texto2);line-height:1.85;">
+                  <li>Ir al <strong>Banco de Preguntas</strong>.</li>
+                  <li>Buscar una pregunta.</li>
+                  <li>Entrar en <strong>Editar → Editar pregunta</strong>.</li>
+                  <li>Bajar hasta la sección <strong>Etiquetas</strong>.</li>
+                  <li>Escribir palabras clave y presionar Enter.</li>
+                  <li>Guardar cambios.</li>
+                </ol>
+              </div>
+            </div>
+            <div class="example">
+              <div class="example-head">Ejemplos de etiquetas</div>
+              <div class="example-body">
+                <div class="mini-tags">
+                  <span class="tag cel">Dificil</span>
+                  <span class="tag ver">Teorica</span>
+                  <span class="tag vio">Practica</span>
+                  <span class="tag cel">Final_2026</span>
+                  <span class="tag ver">Lectura</span>
+                  <span class="tag vio">Porcentaje</span>
+                  <span class="tag cel">Ciencias</span>
+                  <span class="tag ver">Mundial</span>
+                </div>
+                <p style="color:var(--texto2);margin-top:14px;">Una pregunta puede tener varias etiquetas al mismo tiempo. Por ejemplo: <strong>Matemática</strong>, <strong>Porcentaje</strong>, <strong>Dificil</strong>, <strong>Final_2026</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="example">
+            <div class="example-head">Cómo usar etiquetas para preguntas aleatorias</div>
+            <div class="example-body">
+              <ol style="padding-left:20px;color:var(--texto2);line-height:1.85;">
+                <li>Ir a <strong>Editar cuestionario</strong>.</li>
+                <li>Seleccionar <strong>Agregar → una pregunta aleatoria</strong>.</li>
+                <li>Elegir la categoría base general.</li>
+                <li>Usar la opción <strong>Filtrar por etiqueta</strong>.</li>
+                <li>Seleccionar o escribir la etiqueta, por ejemplo: <strong>Dificil</strong>.</li>
+                <li>Indicar cuántas preguntas se quieren agregar.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="quote-block">Resultado: Moodle ya no elige cualquier pregunta al azar de esa categoría. Solo selecciona las que cumplen la condición de tener la etiqueta elegida.</div>
+        </div>
+
+        <div id="tab-mix-ejemplo" class="tab-content">
+          <h3 style="color:var(--azul);margin:0 0 12px;font-size:1.22rem;">Ejemplo de diseño para PISATÓN</h3>
+          <p style="color:var(--texto2);margin-bottom:16px;">Supongamos que queremos crear un cuestionario equilibrado sobre una situación mundialista.</p>
+
+          <div class="example" style="margin-bottom:18px;">
+            <div class="example-head">Diseño del cuestionario</div>
+            <div class="example-body">
+              <table class="ptabla">
+                <tr><th>Componente</th><th>Configuración</th><th>Sentido pedagógico</th></tr>
+                <tr><td><strong>Preguntas fijas</strong></td><td>2 preguntas sobre lectura de la situación.</td><td>Todos responden lo central del problema.</td></tr>
+                <tr><td><strong>Aleatorias · Matemática</strong></td><td>3 preguntas desde MAT_POR_Porcentajes.</td><td>Cada estudiante resuelve cálculos distintos.</td></tr>
+                <tr><td><strong>Aleatorias · Ciencias</strong></td><td>2 preguntas desde CIE_DAT_InterpretacionDatos.</td><td>Se evalúa lectura de datos con variación.</td></tr>
+                <tr><td><strong>Etiqueta</strong></td><td>Filtrar por Practica o Dificil.</td><td>Permite ajustar dificultad o propósito.</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="flow-wrap">
+            <div class="flow-node c-cel"><span class="fn-emoji">📌</span>2 fijas<span class="fn-sub">base común</span></div>
+            <div class="flow-arr"><i class="ti ti-plus"></i></div>
+            <div class="flow-node c-verd"><span class="fn-emoji">🎲</span>3 MAT<span class="fn-sub">porcentajes</span></div>
+            <div class="flow-arr"><i class="ti ti-plus"></i></div>
+            <div class="flow-node c-vio"><span class="fn-emoji">🎲</span>2 CIE<span class="fn-sub">datos</span></div>
+            <div class="flow-arr"><i class="ti ti-equal"></i></div>
+            <div class="flow-node"><span class="fn-emoji">🏆</span>7 total<span class="fn-sub">equilibrado</span></div>
+          </div>
+
+          <div class="alerta alerta-warn"><i class="ti ti-alert-circle"></i><span>Si una situación necesita que las preguntas aparezcan en orden, conviene no barajar todo. En ese caso, se pueden dejar fijas las preguntas de lectura inicial y aleatorizar solo el bloque de práctica o aplicación.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="situaciones">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Bloque 8</span>
+          <h2 class="section-title">Estructura de una situación PISATÓN</h2>
+        </div>
+        <span class="pill">🎨 Contexto + preguntas + cierre</span>
+      </div>
+
+      <div class="quote-block">“En PISATÓN no pensamos preguntas sueltas. Pensamos situaciones. Antes de preguntar, hay que construir un mundo de sentido.”</div>
+
+      <div class="grid grid-3" style="margin-bottom:22px;">
+        <div class="card"><div class="icon">🏟️</div><h3>Título e imagen</h3><p>Ubican al estudiante y le dan una entrada visual al problema.</p></div>
+        <div class="card"><div class="icon">📄</div><h3>Texto inicial</h3><p>Presenta el contexto, los datos y el desafío que debe resolver.</p></div>
+        <div class="card"><div class="icon">✅</div><h3>Cierre</h3><p>Recupera qué hizo: leer, interpretar, calcular, comparar y decidir.</p></div>
+      </div>
+
+      <div class="situation" style="margin-bottom:22px;">
+        <div class="situation-inner">
+          <div class="situation-head">⚽ SITUACIÓN MODELO · EL ESTADIO DE LA FINAL</div>
+          <div class="situation-body">
+            <div class="fake-img">🏟️</div>
+            <div>
+              <h3>Presentación inicial</h3>
+              <p>Una ciudad será sede de una final internacional. El comité organizador necesita analizar la capacidad del estadio, la venta de entradas, los accesos y la distribución del público.</p>
+              <div class="mini-tags"><span class="tag cel">📖 Lengua</span><span class="tag ver">🔬 Ciencias</span><span class="tag vio">📐 Matemática</span></div>
+              <p style="margin-top:18px;"><span class="cta-line">Leé con atención, analizá los datos y respondé cada pregunta.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sit-card"><div class="sit-accent"></div><div style="padding-left:8px;"><div class="sit-num">Situación 1</div><div class="sit-title">🏟️ El estadio de la final</div><div class="sit-desc">Una ciudad será sede de una final internacional. El comité organizador necesita analizar la capacidad del estadio, la venta de entradas, los accesos y la distribución del público.</div><div class="sit-tags"><span class="sit-tag tag-cel">Matemática</span><span class="sit-tag tag-verd">Lengua</span><span class="sit-tag tag-vio">Ciencias</span></div></div></div>
+      <div class="sit-card"><div class="sit-accent"></div><div style="padding-left:8px;"><div class="sit-num">Situación 2</div><div class="sit-title">✈️ La hinchada viajera</div><div class="sit-desc">Una hinchada se organiza para viajar a la final. Hay que calcular entradas, costos, distribución de grupos y logística del viaje.</div><div class="sit-tags"><span class="sit-tag tag-cel">Matemática</span><span class="sit-tag tag-vio">Porcentajes</span><span class="sit-tag tag-verd">Estadística</span></div></div></div>
+      <div class="sit-card"><div class="sit-accent"></div><div style="padding-left:8px;"><div class="sit-num">Situación 3</div><div class="sit-title">💧 La hidratación de los jugadores</div><div class="sit-desc">El equipo médico analiza temperatura, humedad y tiempo de juego para decidir cuánta agua necesita cada jugador y cuándo hidratarse.</div><div class="sit-tags"><span class="sit-tag tag-verd">Ciencias</span><span class="sit-tag tag-cel">Matemática</span><span class="sit-tag tag-vio">Interpretación de datos</span></div></div></div>
+      <div class="sit-card"><div class="sit-accent"></div><div style="padding-left:8px;"><div class="sit-num">Situación 4</div><div class="sit-title">📰 La noticia de la final</div><div class="sit-desc">Se publica una nota periodística sobre el resultado. El estudiante debe identificar ideas principales, hechos, opiniones y propósito comunicativo.</div><div class="sit-tags"><span class="sit-tag tag-verd">Lengua</span><span class="sit-tag tag-vio">Inferencia</span><span class="sit-tag tag-cel">Opinión</span></div></div></div>
+      <div class="sit-card"><div class="sit-accent"></div><div style="padding-left:8px;"><div class="sit-num">Situación 5</div><div class="sit-title">⚡ La energía del estadio</div><div class="sit-desc">Un estadio utiliza iluminación LED, pantallas y sistemas de sonido. Con datos de consumo, se calcula impacto ambiental y se comparan alternativas.</div><div class="sit-tags"><span class="sit-tag tag-verd">Ciencias</span><span class="sit-tag tag-cel">Matemática</span><span class="sit-tag tag-vio">Ambiente</span></div></div></div>
+    </section>
+
+    <section id="actividad">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Bloque 9</span>
+          <h2 class="section-title">Actividad de producción</h2>
+        </div>
+        <span class="pill">🛠️ Crear una mini situación</span>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card"><div class="icon"><i class="ti ti-users"></i></div><h3>Consigna</h3><p>Cada equipo trabaja una situación problemática integral: define su categoría, decide etiquetas, crea preguntas y justifica cuáles serán fijas o aleatorias.</p><div class="mini-tags"><span class="tag cel">1 opción múltiple</span><span class="tag ver">1 numérica</span><span class="tag vio">1 Cloze</span></div></div>
+        <div class="card"><div class="icon"><i class="ti ti-pin"></i></div><h3>Producto esperado</h3><p>Una categoría por situación, etiquetas de área/dificultad/habilidad/tipo, tres nombres técnicos, preguntas Moodle y una Cloze integral.</p><div class="mini-tags"><span class="tag cel">Banco</span><span class="tag ver">Cuestionario</span><span class="tag vio">Vista previa</span></div></div>
+      </div>
+
+      <div class="example" style="margin-top:18px;">
+        <div class="example-head">Modelo de producción esperada</div>
+        <div class="example-body">
+          <p><strong>Situación:</strong> La hinchada viajera</p>
+          <p><strong>Categoría:</strong> PISATON_2026 → S01_HinchadaViajera</p>
+          <p><strong>Etiquetas:</strong> Matematica · Lengua · Porcentaje · HechoOpinion · Media · Cloze</p>
+          <pre>S01_MAT_POR_001_MenoresHinchada
+S01_LEN_OPI_002_ComodidadViaje
+S01_CLOZE_INT_003_HinchadaViajera</pre>
+          <p style="margin-top:14px;"><strong>Cierre sugerido:</strong> Excelente trabajo. En esta situación usaste porcentajes, multiplicación y lectura de datos para resolver una situación de organización real.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="fichas">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Material de trabajo</span>
+          <h2 class="section-title">Fichas de trabajo para grupos</h2>
+        </div>
+        <span class="pill">🧾 Listas para entregar</span>
+      </div>
+      <div class="quote-block">“Las fichas proponen trabajar con una sola situación problemática integral por grupo. En cada caso se decide la categoría, las etiquetas, los nombres técnicos, las preguntas Moodle, la Cloze y qué será fijo o aleatorio.”</div>
+      <div class="grid grid-2">
+        <div class="card"><div class="icon"><i class="ti ti-plane"></i></div><h3>Ficha modelo 1 · La hinchada viajera</h3><p>Categoría por situación, etiquetas de Matemática y Lengua, preguntas comunes y Cloze integral.</p><p style="margin-top:14px;"><a class="btn btn-primary" href="fichas_trabajo_pisaton_2026.html#ficha1">Abrir ficha</a></p></div>
+        <div class="card"><div class="icon"><i class="ti ti-droplet"></i></div><h3>Ficha modelo 2 · Hidratación en la final</h3><p>Categoría por situación, etiquetas de Ciencias, Matemática y Lengua, tolerancia numérica y Cloze integral.</p><p style="margin-top:14px;"><a class="btn btn-primary" href="fichas_trabajo_pisaton_2026.html#ficha2">Abrir ficha</a></p></div>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Antes de publicar</span>
+          <h2 class="section-title">Checklist final de calidad</h2>
+        </div>
+        <span class="pill">✅ Hacer clic para marcar</span>
+      </div>
+
+      <p style="color:var(--texto2);margin-bottom:18px;">Usá esta lista para revisar un cuestionario antes de publicarlo.</p>
+      <ul class="checklist" id="chk-list">
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Preguntas en la categoría correcta</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Nombres técnicos claros y consistentes</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Respuestas correctas marcadas</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Puntuación configurada</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Imágenes visibles correctamente</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Cloze sin errores de sintaxis</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Tiempo adecuado configurado</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Retroalimentación configurada</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Vista previa probada como estudiante</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Revisión posterior muestra lo correcto</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Navegación entre páginas funciona</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Presentación y cierre incluidos</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Preguntas aleatorias configuradas, si aplica</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Preguntas fijas y aleatorias combinadas con criterio</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Etiquetas revisadas para filtros aleatorios</span></li>
+        <li onclick="toggleCheck(this)"><i class="ti ti-circle chk-icon"></i><span class="chk-label">Retroalimentación diferida para instancias evaluativas</span></li>
+      </ul>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+      <div id="chk-progress">0 de 16 ítems completados</div>
+
+      <div class="quote-block">“Un buen cuestionario no empieza cuando hacemos clic en Agregar cuestionario. Empieza mucho antes: cuando pensamos qué queremos evaluar, cómo vamos a organizar las preguntas y cómo vamos a acompañar al estudiante para que pueda leer, interpretar, resolver y aprender.”</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>PISATÓN 2026 · Cuestionarios en Moodle</strong>
+        <p>Diseñar cuestionarios no es cargar preguntas: es construir una experiencia evaluativa clara, reutilizable y con sentido.</p>
+      </div>
+      <a class="btn btn-primary" href="#inicio">Volver arriba</a>
+    </div>
+  </footer>
+
+  <script>
+    function switchTab(btn,id){
+      const c=btn.closest('.tab-container');
+      c.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      c.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));
+      btn.classList.add('active');
+      const tab=c.querySelector('#tab-'+id);
+      if(tab){tab.classList.add('active');}
+    }
+
+    function toggleAcc(h){
+      const b=h.nextElementSibling;
+      const ch=h.querySelector('.acc-chevron');
+      const open=b.classList.contains('open');
+      b.classList.toggle('open',!open);
+      ch.classList.toggle('open',!open);
+    }
+
+    function checkCloze(){
+      const v1=parseInt(document.getElementById('cl1').value);
+      const v2=parseInt(document.getElementById('cl2').value);
+      const v3=document.getElementById('cl3').value;
+      const res=document.getElementById('cloze-res');
+      res.style.display='block';
+      if(v1===15&&v2===10&&v3==='67'){
+        res.className='cloze-result res-ok';
+        res.innerHTML='<i class="ti ti-circle-check" style="margin-right:7px"></i>¡Correcto! Argentina convirtió 15 goles, el capitán participó en 10, lo que representa el 67% del total.';
+      }else{
+        let h=[];
+        if(v1!==15) h.push('goles totales de Argentina');
+        if(v2!==10) h.push('goles del capitán');
+        if(v3!=='67') h.push('porcentaje: calculá 10÷15×100');
+        res.className='cloze-result res-err';
+        res.innerHTML='<i class="ti ti-x" style="margin-right:7px"></i>Revisá: '+h.join(', ')+'.';
+      }
+    }
+
+    function toggleCheck(li){
+      const done=li.classList.toggle('done');
+      const ico=li.querySelector('.chk-icon');
+      ico.className='chk-icon ti '+(done?'ti-circle-check':'ti-circle');
+      updateProgress();
+    }
+
+    function updateProgress(){
+      const total=document.querySelectorAll('#chk-list li').length;
+      const done=document.querySelectorAll('#chk-list li.done').length;
+      const p=document.getElementById('chk-progress');
+      const bar=document.getElementById('progress-bar');
+      bar.style.width=Math.round(done/total*100)+'%';
+      p.style.color=done===total?'var(--verd)':'var(--texto2)';
+      p.textContent=done===total?'✅ ¡Todo listo para publicar! ('+total+'/'+total+')':done+' de '+total+' ítems completados';
+    }
+  </script>
+</body>
+</html>
